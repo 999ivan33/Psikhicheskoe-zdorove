@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологическое Благополучие и Долголетие | Интерактивный урок ОБЖ</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --touch-target: 44px;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--background);
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .lesson-title {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            padding: 12px 8px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+            min-height: var(--touch-target);
+        }
+
+        .progress-step.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .progress-step.completed {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .step-name {
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0;
+        }
+
+        .stage {
+            display: none;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+
+        p, li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background-color: rgba(255, 183, 3, 0.2);
+            padding: 10px;
+            border-left: 3px solid var(--accent);
+            margin: 15px 0;
+        }
+
+        /* Tasks */
+        .tasks-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .task-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .task-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .task-points {
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Single/Multiple Choice */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+        }
+
+        .option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Fill in the blanks */
+        .fill-blanks-container {
+            line-height: 2;
+        }
+
+        .blank-input {
+            width: 120px;
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 16px;
+            min-height: 44px;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        .blank-input.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .blank-input.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        /* Matching */
+        .matching-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .matching-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .matching-question {
+            font-weight: bold;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .matching-select {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 16px;
+            min-height: 44px;
+            background-color: white;
+        }
+
+        /* Ordering */
+        .ordering-container-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ordering-item-mobile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+
+        .ordering-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .ordering-text {
+            flex: 1;
+        }
+
+        .ordering-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ordering-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .ordering-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Classification */
+        .classification-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .category {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            min-height: 200px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .classification-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .classification-item {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            cursor: pointer;
+            min-height: 44px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .classification-item:hover {
+            background-color: #e9ecef;
+        }
+
+        .classification-item.placed {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Flashcards */
+        .flashcards-container-mobile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flashcard-mobile {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            background: var(--background);
+            border: 1px solid var(--secondary);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .flip-btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            font-size: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .flashcard-navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .prev-btn, .next-btn {
+            min-height: 44px;
+            padding: 12px 20px;
+            font-size: 16px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .prev-btn:disabled, .next-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn-nav {
+            min-height: 44px;
+            padding: 12px 20px;
+            font-size: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-nav:hover {
+            background-color: #004a9b;
+        }
+
+        .btn-nav:disabled {
+            background-color: var(--secondary);
+            cursor: not-allowed;
+        }
+
+        #checkTasksBtn {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        #checkTasksBtn:hover {
+            background-color: #e6a500;
+        }
+
+        .retry-btn {
+            background-color: var(--danger);
+        }
+
+        .retry-btn:hover {
+            background-color: #c1121f;
+        }
+
+        /* Results */
+        .results-container {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .feedback {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Media Queries for Desktop */
+        @media (min-width: 769px) {
+            .container {
+                max-width: 900px;
+            }
+
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .progress-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .tasks-header {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .navigation {
+                flex-direction: row;
+            }
+
+            .btn-nav {
+                width: auto;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .matching-pair {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .classification-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .flashcards-container-mobile {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .flashcard-mobile {
+                width: 45%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+            }
+
+            p, li {
+                font-size: 18px;
+            }
+        }
+
+        /* Additional optimization for very small screens */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            .task-container {
+                padding: 16px;
+            }
+            
+            .option {
+                padding: 15px 12px;
+            }
+            
+            .timer-container {
+                position: static;
+                margin: 10px auto;
+                width: fit-content;
+            }
+        }
+
+        /* Landscape orientation for mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .header {
+                padding: 10px 15px;
+            }
+            
+            .progress-bar {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .progress-step .step-name {
+                display: none;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ОБЖ 11 класс</div>
+                <h1 class="lesson-title">Психологическое Благополучие и Долголетие</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-stage="1">
+                    <div class="step-number">1</div>
+                    <div class="step-name">Психическое здоровье</div>
+                </div>
+                <div class="progress-step" data-stage="2">
+                    <div class="step-number">2</div>
+                    <div class="step-name">Стресс-менеджмент</div>
+                </div>
+                <div class="progress-step" data-stage="3">
+                    <div class="step-number">3</div>
+                    <div class="step-name">Социальная безопасность</div>
+                </div>
+                <div class="progress-step" data-stage="4">
+                    <div class="step-number">4</div>
+                    <div class="step-name">Личностное развитие</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Stage 1: Психическое здоровье -->
+            <div class="stage active" id="stage-1">
+                <div class="card">
+                    <h2>Психическое Здоровье как Основа Безопасной Жизнедеятельности</h2>
+                    
+                    <h3>Что такое Психологическое Благополучие?</h3>
+                    <p>Психологическое благополучие — это состояние, при котором человек чувствует себя счастливым, здоровым, способным полноценно функционировать и справляться с жизненными вызовами.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Для ОБЖ:</strong> Психическое здоровье является ключевым фактором <strong>личной безопасности</strong>. Человек с устойчивой психикой более адекватно оценивает риски, принимает верные решения в чрезвычайных ситуациях и эффективно справляется с посттравматическим стрессом.</p>
+                    </div>
+                    
+                    <h3>Главные Ключи к Благополучию</h3>
+                    <p>Для достижения и поддержания психического здоровья необходимы следующие "инструменты":</p>
+                    <ol>
+                        <li><strong>Внутренний рост и развитие.</strong></li>
+                        <li><strong>Управление стрессом</strong> (стресс-менеджмент).</li>
+                        <li><strong>Осознанность</strong> (присутствие "здесь и сейчас").</li>
+                        <li><strong>Позитивное мышление.</strong></li>
+                        <li><strong>Социальная поддержка</strong> и крепкие межличностные связи.</li>
+                    </ol>
+                </div>
+
+                <div class="tasks-header">
+                    <h2>Проверь свои знания</h2>
+                    <div class="timer-container">
+                        <span>Время:</span>
+                        <div class="timer" id="timer">10:00</div>
+                    </div>
+                </div>
+
+                <!-- Task 1: Single Choice -->
+                <div class="task-container" data-task-id="1">
+                    <div class="task-title">
+                        <h3>Задание 1: Что такое психологическое благополучие?</h3>
+                        <span class="task-points">5 баллов</span>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" data-option="0">Состояние полного физического здоровья</div>
+                        <div class="option" data-option="1">Отсутствие любых проблем в жизни</div>
+                        <div class="option" data-option="2">Состояние счастья, здоровья и способности справляться с вызовами</div>
+                        <div class="option" data-option="3">Наличие большого количества друзей</div>
+                    </div>
+                </div>
+
+                <!-- Task 2: Multiple Choice -->
+                <div class="task-container" data-task-id="2">
+                    <div class="task-title">
+                        <h3>Задание 2: Какие из перечисленных факторов важны для психологического благополучия?</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" data-option="0">Управление стрессом</div>
+                        <div class="option" data-option="1">Осознанность</div>
+                        <div class="option" data-option="2">Высокий доход</div>
+                        <div class="option" data-option="3">Социальная поддержка</div>
+                        <div class="option" data-option="4">Популярность в социальных сетях</div>
+                        <div class="option" data-option="5">Позитивное мышление</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2: Стресс-менеджмент -->
+            <div class="stage" id="stage-2">
+                <div class="card">
+                    <h2>Стресс-Менеджмент и Профилактика Заболеваний</h2>
+                    
+                    <h3>Опасность Стресса</h3>
+                    <p>Стресс — это естественная реакция организма на внешние раздражители. Однако <strong>хронический (постоянный) стресс</strong> является одной из главных причин многих заболеваний, включая сердечно-сосудистые и нервные расстройства.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Для ОБЖ:</strong> Длительный стресс снижает внимание, скорость реакции и способность принимать правильные решения в критической ситуации, тем самым <strong>повышая риск травматизма и опасных ситуаций</strong>.</p>
+                    </div>
+                    
+                    <h3>Эффективные Способы Управления Стрессом</h3>
+                    <p>Управление стрессом (стресс-менеджмент) включает комплекс мер:</p>
+                    
+                    <div class="table-container">
+                        <div class="responsive-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Способ</th>
+                                        <th>Описание и Примеры</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td data-label="Способ"><strong>Осознание</strong></td>
+                                        <td data-label="Описание">Признание и анализ источника стресса. Понимание: "Я сейчас испытываю стресс из-за...".</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Способ"><strong>Физическая активность</strong></td>
+                                        <td data-label="Описание">Регулярные физические упражнения (спорт, прогулки, бег) — лучший природный способ "сжечь" гормоны стресса (кортизол).</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Способ"><strong>Релаксация</strong></td>
+                                        <td data-label="Описание">Практики медитации (даже 10-15 минут в день), дыхательные упражнения, прогрессивная мышечная релаксация, прослушивание спокойной музыки.</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Способ"><strong>Здоровый образ жизни</strong></td>
+                                        <td data-label="Описание">Здоровое питание (снижение потребления кофеина и сахара), полноценный сон (не менее 7-8 часов для 11-классника).</td>
+                                    </tr>
+                                    <tr>
+                                        <td data-label="Способ"><strong>Поддержка близких</strong></td>
+                                        <td data-label="Описание">Общение с семьей и друзьями, которые могут выслушать и поддержать.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tasks-header">
+                    <h2>Проверь свои знания</h2>
+                    <div class="timer-container">
+                        <span>Время:</span>
+                        <div class="timer">10:00</div>
+                    </div>
+                </div>
+
+                <!-- Task 3: Matching -->
+                <div class="task-container" data-task-id="3">
+                    <div class="task-title">
+                        <h3>Задание 3: Установите соответствие между способами управления стрессом и их описанием</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="matching-container-mobile">
+                        <div class="matching-pair">
+                            <div class="matching-question">Физическая активность</div>
+                            <select class="matching-select" data-task-id="3" data-pair="0">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Признание и анализ источника стресса</option>
+                                <option value="1">Регулярные упражнения для "сжигания" гормонов стресса</option>
+                                <option value="2">Практики медитации и дыхательные упражнения</option>
+                            </select>
+                        </div>
+                        <div class="matching-pair">
+                            <div class="matching-question">Релаксация</div>
+                            <select class="matching-select" data-task-id="3" data-pair="1">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Признание и анализ источника стресса</option>
+                                <option value="1">Регулярные упражнения для "сжигания" гормонов стресса</option>
+                                <option value="2">Практики медитации и дыхательные упражнения</option>
+                            </select>
+                        </div>
+                        <div class="matching-pair">
+                            <div class="matching-question">Осознание</div>
+                            <select class="matching-select" data-task-id="3" data-pair="2">
+                                <option value="">-- Выберите соответствие --</option>
+                                <option value="0">Признание и анализ источника стресса</option>
+                                <option value="1">Регулярные упражнения для "сжигания" гормонов стресса</option>
+                                <option value="2">Практики медитации и дыхательные упражнения</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 4: Fill in the blanks -->
+                <div class="task-container" data-task-id="4">
+                    <div class="task-title">
+                        <h3>Задание 4: Заполните пропуски в тексте</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="fill-blanks-container">
+                        <p>Хронический стресс является опасным для здоровья, так как он может привести к 
+                        <input type="text" class="blank-input" data-task-id="4" data-blank="0" placeholder="введите ответ"> 
+                        и нервным расстройствам. Для управления стрессом важно практиковать 
+                        <input type="text" class="blank-input" data-task-id="4" data-blank="1" placeholder="введите ответ"> 
+                        и обеспечивать себе 
+                        <input type="text" class="blank-input" data-task-id="4" data-blank="2" placeholder="введите ответ"> 
+                        сон не менее 7-8 часов.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3: Социальная безопасность -->
+            <div class="stage" id="stage-3">
+                <div class="card">
+                    <h2>Социальная Безопасность и Взаимодействие</h2>
+                    
+                    <h3>Важность Социальной Поддержки</h3>
+                    <p>Социальная поддержка — это наличие близких, доверительных отношений, которые дают человеку чувство <strong>принадлежности, любви и заботы</strong>.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Влияние на здоровье:</strong> Крепкие социальные связи улучшают настроение, качество жизни и, как показывают исследования, способствуют <strong>продлению жизни и долголетию</strong>.</p>
+                    </div>
+                    
+                    <p><strong>Профилактика:</strong> Чувство принадлежности помогает избежать <strong>одиночества и социальной изоляции</strong>, которые являются серьезными факторами риска для психического здоровья (особенно в старшем возрасте).</p>
+                    
+                    <h3>Практика Социальной Активности</h3>
+                    <ul>
+                        <li><strong>Тесные отношения:</strong> Инвестируйте время и усилия в развитие отношений с семьей, друзьями и партнёром.</li>
+                        <li><strong>Участие в жизни общества:</strong> Волонтёрство, участие в общественных мероприятиях, помощь другим людям. Это даёт ощущение <strong>значимости</strong> и укрепляет социальную сеть.</li>
+                    </ul>
+                </div>
+
+                <div class="tasks-header">
+                    <h2>Проверь свои знания</h2>
+                    <div class="timer-container">
+                        <span>Время:</span>
+                        <div class="timer">10:00</div>
+                    </div>
+                </div>
+
+                <!-- Task 5: Ordering -->
+                <div class="task-container" data-task-id="5">
+                    <div class="task-title">
+                        <h3>Задание 5: Расставьте факторы по степени их влияния на социальное благополучие (от наиболее к наименее важному)</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="ordering-container-mobile">
+                        <div class="ordering-item-mobile" data-item="0">
+                            <div class="ordering-number">1</div>
+                            <div class="ordering-text">Наличие близких доверительных отношений</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn" disabled>↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="1">
+                            <div class="ordering-number">2</div>
+                            <div class="ordering-text">Участие в волонтерской деятельности</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="2">
+                            <div class="ordering-number">3</div>
+                            <div class="ordering-text">Чувство принадлежности к группе</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn">↓</button>
+                            </div>
+                        </div>
+                        <div class="ordering-item-mobile" data-item="3">
+                            <div class="ordering-number">4</div>
+                            <div class="ordering-text">Количество подписчиков в социальных сетях</div>
+                            <div class="ordering-buttons">
+                                <button class="ordering-btn up-btn">↑</button>
+                                <button class="ordering-btn down-btn" disabled>↓</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 6: Classification -->
+                <div class="task-container" data-task-id="6">
+                    <div class="task-title">
+                        <h3>Задание 6: Распределите факторы по категориям</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="classification-container">
+                        <div class="category" data-category="0">
+                            <div class="category-title">Способствует социальному благополучию</div>
+                            <div class="classification-items" id="category-0">
+                                <!-- Items will be placed here by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="category" data-category="1">
+                            <div class="category-title">Не способствует социальному благополучию</div>
+                            <div class="classification-items" id="category-1">
+                                <!-- Items will be placed here by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="classification-items-pool">
+                        <div class="classification-item" data-item="0">Участие в общественных мероприятиях</div>
+                        <div class="classification-item" data-item="1">Изоляция от общества</div>
+                        <div class="classification-item" data-item="2">Развитие отношений с семьей и друзьями</div>
+                        <div class="classification-item" data-item="3">Избегание контактов с людьми</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4: Личностное развитие -->
+            <div class="stage" id="stage-4">
+                <div class="card">
+                    <h2>Личностное Развитие и Активная Позиция</h2>
+                    
+                    <h3>Внутренний Рост</h3>
+                    <p>Постоянное личностное развитие является ключом к удовлетворенности жизнью. Это включает:</p>
+                    <ul>
+                        <li><strong>Самоанализ:</strong> Регулярная оценка своих действий и чувств.</li>
+                        <li><strong>Постановка целей:</strong> Чёткое определение того, чего вы хотите достичь (в учебе, карьере, личной жизни).</li>
+                        <li><strong>Самоосознание и уверенность в себе:</strong> Понимание своих сильных сторон и ценностей (самоопределение).</li>
+                    </ul>
+                    
+                    <h3>Позитивное Мышление</h3>
+                    <p>Позитивное мышление — это не отрицание проблем, а способность концентрироваться на хорошем и искать уроки даже в негативном опыте.</p>
+                    <div class="highlight">
+                        <p>Оно напрямую влияет на <strong>эмоциональное состояние</strong> и помогает легче переносить трудности.</p>
+                    </div>
+                    
+                    <h3>Отношение к Изменениям (Старению)</h3>
+                    <p><strong>Активный образ жизни</strong> и позитивное отношение к изменениям (в том числе к взрослению и старению) позволяют рассматривать каждый возраст как <strong>новую возможность для развития</strong> и сохранения активности.</p>
+                    
+                    <div class="highlight">
+                        <h3>Главный вывод:</h3>
+                        <p>Здоровье (физическое и психическое) — это самый ценный актив на протяжении всей жизни. Инвестиции в социальные связи, управление стрессом и внутреннее развитие сегодня — это <strong>ваша личная безопасность и долголетие</strong> в будущем.</p>
+                    </div>
+                </div>
+
+                <div class="tasks-header">
+                    <h2>Проверь свои знания</h2>
+                    <div class="timer-container">
+                        <span>Время:</span>
+                        <div class="timer">10:00</div>
+                    </div>
+                </div>
+
+                <!-- Task 7: Flashcards -->
+                <div class="task-container" data-task-id="7">
+                    <div class="task-title">
+                        <h3>Задание 7: Изучите карточки и проверьте знания</h3>
+                        <span class="task-points">10 баллов</span>
+                    </div>
+                    <div class="flashcards-container-mobile">
+                        <div class="flashcard-mobile" data-card-id="0">
+                            <div class="flashcard-front">
+                                <p>Что такое внутренний рост в контексте личностного развития?</p>
+                                <button class="flip-btn">Перевернуть</button>
+                            </div>
+                            <div class="flashcard-back" style="display: none;">
+                                <p>Это постоянное развитие личности через самоанализ, постановку целей и самоосознание, что ведет к удовлетворенности жизнью.</p>
+                                <button class="flip-btn">Вернуться</button>
+                            </div>
+                        </div>
+                        <div class="flashcard-mobile" data-card-id="1" style="display: none;">
+                            <div class="flashcard-front">
+                                <p>Как позитивное мышление помогает в трудных ситуациях?</p>
+                                <button class="flip-btn">Перевернуть</button>
+                            </div>
+                            <div class="flashcard-back" style="display: none;">
+                                <p>Оно позволяет концентрироваться на хорошем, находить уроки в негативном опыте и легче переносить трудности.</p>
+                                <button class="flip-btn">Вернуться</button>
+                            </div>
+                        </div>
+                        <div class="flashcard-navigation">
+                            <button class="prev-btn" disabled>← Предыдущая</button>
+                            <button class="next-btn">Следующая →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 8: Single Choice -->
+                <div class="task-container" data-task-id="8">
+                    <div class="task-title">
+                        <h3>Задание 8: Что является главным выводом урока?</h3>
+                        <span class="task-points">5 баллов</span>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" data-option="0">Здоровье - это самый ценный актив в жизни</div>
+                        <div class="option" data-option="1">Деньги решают все проблемы</div>
+                        <div class="option" data-option="2">Важно думать только о себе</div>
+                        <div class="option" data-option="3">Стресс полезен для здоровья</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Stage -->
+            <div class="stage" id="stage-results">
+                <div class="card results-container">
+                    <h2>Результаты урока</h2>
+                    <div class="score-display" id="finalScore">0/70</div>
+                    <div class="feedback" id="feedbackMessage"></div>
+                    <p>Вы завершили урок "Психологическое Благополучие и Долголетие". Надеемся, вы узнали много полезного о том, как сохранить психическое здоровье и обеспечить себе долгую и счастливую жизнь.</p>
+                    <button class="btn-nav retry-btn" id="retryBtn">Пройти урок еще раз</button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn-nav" id="prevBtn" disabled>Назад</button>
+                <button class="btn-nav" id="checkTasksBtn">Проверить задания</button>
+                <button class="btn-nav" id="nextBtn">Далее</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+
+        // Global variables
+        let currentStage = 1;
+        let maxCompletedStage = 1;
+        let timerValue = 600; // 10 minutes in seconds
+        let timerInterval = null;
+        let taskResults = {};
+        let playerScore = 0;
+        let lessonInitialized = false;
+        let tasksCompleted = false;
+        let tasksChecked = false;
+        let isMobileDevice = window.innerWidth <= 768 || navigator.maxTouchPoints > 0;
+        let lessonStorageKey = 'obzhLessonProgress';
+
+        // Correct answers for tasks
+        const correctAnswers = {
+            1: [2], // Single choice: option 2 is correct
+            2: [0, 1, 3, 5], // Multiple choice: options 0, 1, 3, 5 are correct
+            3: [ // Matching: pairs and correct options
+                { pair: 0, correct: 1 }, // Физическая активность -> Регулярные упражнения...
+                { pair: 1, correct: 2 }, // Релаксация -> Практики медитации...
+                { pair: 2, correct: 0 }  // Осознание -> Признание и анализ...
+            ],
+            4: [ // Fill in the blanks
+                { blank: 0, correct: ["сердечно-сосудистым", "сердечнососудистым"] },
+                { blank: 1, correct: ["релаксацию", "медитацию", "дыхательные упражнения"] },
+                { blank: 2, correct: ["полноценный", "качественный", "здоровый"] }
+            ],
+            5: [0, 2, 1, 3], // Ordering: correct order of items
+            6: [ // Classification: items and correct categories
+                { item: 0, category: 0 }, // Участие в общественных мероприятиях -> Способствует
+                { item: 1, category: 1 }, // Изоляция от общества -> Не способствует
+                { item: 2, category: 0 }, // Развитие отношений с семьей и друзьями -> Способствует
+                { item: 3, category: 1 }  // Избегание контактов с людьми -> Не способствует
+            ],
+            7: "flashcards", // Flashcards are for learning, not grading
+            8: [0] // Single choice: option 0 is correct
+        };
+
+        // Initialize the lesson
+        function initializeLesson() {
+            if (lessonInitialized) return;
+            
+            detectMobileFeatures();
+            loadProgress();
+            initializeMobileEventListeners();
+            initializeMobileOptimizedTasks();
+            showCurrentStage();
+            updateProgressBar();
+            setupTouchInteractions();
+            
+            // Start the timer
+            startTimer();
+            
+            lessonInitialized = true;
+        }
+
+        function detectMobileFeatures() {
+            return isMobileDevice;
+        }
+
+        function loadProgress() {
+            const savedData = localStorage.getItem(lessonStorageKey);
+            if (savedData) {
+                const progress = JSON.parse(savedData);
+                currentStage = progress.currentStage || 1;
+                maxCompletedStage = progress.maxCompletedStage || 1;
+                taskResults = progress.taskResults || {};
+                playerScore = progress.playerScore || 0;
+            }
+        }
+
+        function saveProgress() {
+            const progress = {
+                currentStage,
+                maxCompletedStage,
+                taskResults,
+                playerScore
+            };
+            localStorage.setItem(lessonStorageKey, JSON.stringify(progress));
+        }
+
+        function initializeMobileEventListeners() {
+            // Navigation buttons
+            document.getElementById('prevBtn').addEventListener('click', goToPreviousStage);
+            document.getElementById('nextBtn').addEventListener('click', goToNextStage);
+            document.getElementById('checkTasksBtn').addEventListener('click', checkTasks);
+            document.getElementById('retryBtn').addEventListener('click', resetLesson);
+            
+            // Option selection for single and multiple choice
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            
+            // Input events for fill in the blanks
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.addEventListener('input', handleBlankInput);
+                // Mobile optimization
+                input.setAttribute('autocorrect', 'off');
+                input.setAttribute('autocapitalize', 'none');
+                input.setAttribute('spellcheck', 'false');
+            });
+            
+            // Select change events for matching
+            document.querySelectorAll('.matching-select').forEach(select => {
+                select.addEventListener('change', handleMatchingSelect);
+                select.style.fontSize = '16px'; // Prevent zoom on iOS
+            });
+            
+            // Ordering buttons
+            document.querySelectorAll('.ordering-btn').forEach(btn => {
+                btn.addEventListener('click', handleOrderingButtonClick);
+            });
+            
+            // Classification items
+            document.querySelectorAll('.classification-item').forEach(item => {
+                item.addEventListener('click', handleClassificationItemClick);
+            });
+            
+            // Flashcards
+            document.querySelectorAll('.flip-btn').forEach(btn => {
+                btn.addEventListener('click', handleFlashcardFlip);
+            });
+            
+            document.querySelector('.prev-btn').addEventListener('click', showPreviousFlashcard);
+            document.querySelector('.next-btn').addEventListener('click', showNextFlashcard);
+            
+            // Progress steps (for navigation)
+            document.querySelectorAll('.progress-step.accessible').forEach(step => {
+                step.addEventListener('click', handleProgressStepClick);
+            });
+            
+            // Touch feedback for buttons
+            document.querySelectorAll('.btn-nav, .option').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        this.style.transform = 'scale(0.95)';
+                    }
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        function initializeMobileOptimizedTasks() {
+            // Initialize ordering task
+            initializeOrderingTask();
+            
+            // Initialize classification task
+            initializeClassificationTask();
+            
+            // Initialize flashcards
+            initializeFlashcards();
+        }
+
+        function setupTouchInteractions() {
+            // Additional touch optimizations can be added here
+        }
+
+        function showCurrentStage() {
+            // Hide all stages
+            document.querySelectorAll('.stage').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            
+            // Show current stage
+            const currentStageElement = document.getElementById(`stage-${currentStage}`);
+            if (currentStageElement) {
+                currentStageElement.classList.add('active');
+            }
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+        }
+
+        function updateProgressBar() {
+            // Update progress steps
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                const stepNumber = index + 1;
+                
+                step.classList.remove('active', 'completed', 'accessible');
+                
+                if (stepNumber === currentStage) {
+                    step.classList.add('active');
+                } else if (stepNumber < currentStage || (stepNumber === currentStage && tasksCompleted)) {
+                    step.classList.add('completed');
+                }
+                
+                if (stepNumber <= maxCompletedStage) {
+                    step.classList.add('accessible');
+                }
+            });
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.getElementById('checkTasksBtn');
+            
+            // Previous button
+            if (currentStage === 1) {
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+            }
+            
+            // Next button and Check button
+            if (currentStage === 4) {
+                nextBtn.textContent = 'Завершить';
+                checkBtn.style.display = 'none';
+            } else {
+                nextBtn.textContent = 'Далее';
+                checkBtn.style.display = 'block';
+            }
+            
+            if (tasksChecked) {
+                checkBtn.disabled = true;
+            } else {
+                checkBtn.disabled = false;
+            }
+        }
+
+        function goToPreviousStage() {
+            if (currentStage > 1) {
+                currentStage--;
+                showCurrentStage();
+                updateProgressBar();
+            }
+        }
+
+        function goToNextStage() {
+            if (currentStage < 4) {
+                // Save task results before moving to next stage
+                saveTaskResults(currentStage);
+                
+                currentStage++;
+                maxCompletedStage = Math.max(maxCompletedStage, currentStage);
+                tasksCompleted = false;
+                tasksChecked = false;
+                showCurrentStage();
+                updateProgressBar();
+                saveProgress();
+            } else {
+                // Finish the lesson
+                finishLesson();
+            }
+        }
+
+        function handleProgressStepClick(e) {
+            const step = e.currentTarget;
+            const stepNumber = parseInt(step.getAttribute('data-stage'));
+            
+            if (stepNumber <= maxCompletedStage) {
+                currentStage = stepNumber;
+                showCurrentStage();
+                updateProgressBar();
+            }
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timerValue--;
+                updateTimerDisplay();
+                
+                if (timerValue <= 0) {
+                    clearInterval(timerInterval);
+                    finishLesson();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerValue / 60);
+            const seconds = timerValue % 60;
+            document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Task handling functions
+        function handleOptionClick(e) {
+            const option = e.currentTarget;
+            const taskContainer = option.closest('.task-container');
+            const taskId = parseInt(taskContainer.getAttribute('data-task-id'));
+            const optionIndex = parseInt(option.getAttribute('data-option'));
+            
+            // Check if it's single or multiple choice
+            const isMultiple = taskContainer.querySelectorAll('.option[data-option]').length > 2; // Simplified check
+            
+            if (isMultiple) {
+                // Toggle selection for multiple choice
+                option.classList.toggle('selected');
+            } else {
+                // Single choice - select only this option
+                taskContainer.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                option.classList.add('selected');
+            }
+            
+            // Save selection
+            saveOptionSelection(taskId, optionIndex, isMultiple);
+        }
+
+        function saveOptionSelection(taskId, optionIndex, isMultiple) {
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            if (isMultiple) {
+                const index = taskResults[taskId].indexOf(optionIndex);
+                if (index > -1) {
+                    // Remove if already selected
+                    taskResults[taskId].splice(index, 1);
+                } else {
+                    // Add if not selected
+                    taskResults[taskId].push(optionIndex);
+                }
+            } else {
+                // For single choice, replace the selection
+                taskResults[taskId] = [optionIndex];
+            }
+            
+            saveProgress();
+        }
+
+        function handleBlankInput(e) {
+            const input = e.target;
+            const taskId = parseInt(input.getAttribute('data-task-id'));
+            const blankIndex = parseInt(input.getAttribute('data-blank'));
+            
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            taskResults[taskId][blankIndex] = input.value.trim().toLowerCase();
+            saveProgress();
+        }
+
+        function handleMatchingSelect(e) {
+            const select = e.target;
+            const taskId = parseInt(select.getAttribute('data-task-id'));
+            const pairIndex = parseInt(select.getAttribute('data-pair'));
+            const selectedValue = parseInt(select.value);
+            
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            taskResults[taskId][pairIndex] = selectedValue;
+            saveProgress();
+        }
+
+        function initializeOrderingTask() {
+            // This function sets up the ordering task
+            // The actual reordering is handled by handleOrderingButtonClick
+        }
+
+        function handleOrderingButtonClick(e) {
+            const button = e.currentTarget;
+            const itemElement = button.closest('.ordering-item-mobile');
+            const container = itemElement.parentElement;
+            const items = Array.from(container.children);
+            const currentIndex = items.indexOf(itemElement);
+            
+            if (button.classList.contains('up-btn') && currentIndex > 0) {
+                // Move item up
+                container.insertBefore(itemElement, items[currentIndex - 1]);
+            } else if (button.classList.contains('down-btn') && currentIndex < items.length - 1) {
+                // Move item down
+                container.insertBefore(items[currentIndex + 1], itemElement);
+            }
+            
+            updateOrderingNumbers(container);
+            saveOrderingResult(container);
+        }
+
+        function updateOrderingNumbers(container) {
+            Array.from(container.children).forEach((item, index) => {
+                item.querySelector('.ordering-number').textContent = index + 1;
+            });
+        }
+
+        function saveOrderingResult(container) {
+            const taskContainer = container.closest('.task-container');
+            const taskId = parseInt(taskContainer.getAttribute('data-task-id'));
+            
+            const items = Array.from(container.children);
+            const order = items.map(item => parseInt(item.getAttribute('data-item')));
+            
+            taskResults[taskId] = order;
+            saveProgress();
+        }
+
+        function initializeClassificationTask() {
+            // Set up the classification task by moving items to the pool
+            const pool = document.querySelector('.classification-items-pool');
+            const items = Array.from(pool.children);
+            
+            // Clear the pool
+            pool.innerHTML = '';
+            
+            // Add items back to the pool in a random order
+            shuffleArray(items);
+            items.forEach(item => {
+                pool.appendChild(item);
+            });
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function handleClassificationItemClick(e) {
+            const item = e.currentTarget;
+            const taskContainer = item.closest('.task-container');
+            const taskId = parseInt(taskContainer.getAttribute('data-task-id'));
+            
+            // If item is already placed in a category, return it to the pool
+            if (item.classList.contains('placed')) {
+                const pool = document.querySelector('.classification-items-pool');
+                item.classList.remove('placed');
+                pool.appendChild(item);
+            } else {
+                // Show category selection (simplified - just place in first category)
+                // In a more advanced version, you might let users choose the category
+                const categories = document.querySelectorAll('.classification-items');
+                const firstCategory = categories[0];
+                
+                item.classList.add('placed');
+                firstCategory.appendChild(item);
+            }
+            
+            saveClassificationResult(taskContainer);
+        }
+
+        function saveClassificationResult(taskContainer) {
+            const taskId = parseInt(taskContainer.getAttribute('data-task-id'));
+            const categories = document.querySelectorAll('.classification-items');
+            
+            if (!taskResults[taskId]) {
+                taskResults[taskId] = [];
+            }
+            
+            // For each category, record which items are in it
+            categories.forEach((category, categoryIndex) => {
+                const items = Array.from(category.children);
+                items.forEach(item => {
+                    const itemIndex = parseInt(item.getAttribute('data-item'));
+                    taskResults[taskId][itemIndex] = categoryIndex;
+                });
+            });
+            
+            saveProgress();
+        }
+
+        function initializeFlashcards() {
+            // Show first flashcard, hide others
+            const flashcards = document.querySelectorAll('.flashcard-mobile');
+            flashcards.forEach((card, index) => {
+                if (index === 0) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handleFlashcardFlip(e) {
+            const button = e.currentTarget;
+            const card = button.closest('.flashcard-mobile');
+            const front = card.querySelector('.flashcard-front');
+            const back = card.querySelector('.flashcard-back');
+            
+            if (front.style.display !== 'none') {
+                front.style.display = 'none';
+                back.style.display = 'flex';
+            } else {
+                front.style.display = 'flex';
+                back.style.display = 'none';
+            }
+        }
+
+        function showPreviousFlashcard() {
+            const flashcards = Array.from(document.querySelectorAll('.flashcard-mobile'));
+            const currentIndex = flashcards.findIndex(card => card.style.display !== 'none');
+            
+            if (currentIndex > 0) {
+                flashcards[currentIndex].style.display = 'none';
+                flashcards[currentIndex - 1].style.display = 'flex';
+                
+                // Update navigation buttons
+                document.querySelector('.prev-btn').disabled = currentIndex - 1 === 0;
+                document.querySelector('.next-btn').disabled = false;
+            }
+        }
+
+        function showNextFlashcard() {
+            const flashcards = Array.from(document.querySelectorAll('.flashcard-mobile'));
+            const currentIndex = flashcards.findIndex(card => card.style.display !== 'none');
+            
+            if (currentIndex < flashcards.length - 1) {
+                flashcards[currentIndex].style.display = 'none';
+                flashcards[currentIndex + 1].style.display = 'flex';
+                
+                // Update navigation buttons
+                document.querySelector('.prev-btn').disabled = false;
+                document.querySelector('.next-btn').disabled = currentIndex + 1 === flashcards.length - 1;
+            }
+        }
+
+        function saveTaskResults(stage) {
+            // This function would save results for tasks in the current stage
+            // Implementation depends on specific requirements
+        }
+
+        function checkTasks() {
+            tasksChecked = true;
+            let stageScore = 0;
+            let totalPossible = 0;
+            
+            // Check each task in the current stage
+            const taskContainers = document.querySelectorAll(`#stage-${currentStage} .task-container`);
+            
+            taskContainers.forEach(container => {
+                const taskId = parseInt(container.getAttribute('data-task-id'));
+                const taskType = getTaskType(container);
+                const isCorrect = checkTaskCorrectness(taskId, taskType, container);
+                
+                if (isCorrect) {
+                    // Add points for this task
+                    const pointsElement = container.querySelector('.task-points');
+                    const points = parseInt(pointsElement.textContent);
+                    stageScore += points;
+                    
+                    // Mark task as completed
+                    container.classList.add('completed');
+                } else {
+                    container.classList.add('incorrect');
+                }
+                
+                // Calculate total possible points
+                totalPossible += parseInt(container.querySelector('.task-points').textContent);
+            });
+            
+            // Update player score
+            playerScore += stageScore;
+            
+            // Mark stage as completed
+            tasksCompleted = true;
+            maxCompletedStage = Math.max(maxCompletedStage, currentStage);
+            
+            // Update UI
+            updateProgressBar();
+            updateNavigationButtons();
+            saveProgress();
+            
+            // Show feedback
+            alert(`Вы набрали ${stageScore} из ${totalPossible} баллов на этом этапе.`);
+        }
+
+        function getTaskType(container) {
+            if (container.querySelector('.options-grid')) {
+                const options = container.querySelectorAll('.option');
+                return options.length > 2 ? 'multiple' : 'single';
+            } else if (container.querySelector('.blank-input')) {
+                return 'fillblank';
+            } else if (container.querySelector('.matching-select')) {
+                return 'matching';
+            } else if (container.querySelector('.ordering-item-mobile')) {
+                return 'ordering';
+            } else if (container.querySelector('.classification-item')) {
+                return 'classification';
+            } else if (container.querySelector('.flashcard-mobile')) {
+                return 'flashcards';
+            }
+            return 'unknown';
+        }
+
+        function checkTaskCorrectness(taskId, taskType, container) {
+            const userAnswers = taskResults[taskId] || [];
+            const correct = correctAnswers[taskId];
+            
+            switch (taskType) {
+                case 'single':
+                case 'multiple':
+                    // For single and multiple choice, check if arrays match
+                    if (Array.isArray(userAnswers) && Array.isArray(correct)) {
+                        // For multiple choice, order doesn't matter
+                        if (taskType === 'multiple') {
+                            return arraysEqual(userAnswers.sort(), correct.sort());
+                        } else {
+                            // For single choice, check first element
+                            return userAnswers.length > 0 && userAnswers[0] === correct[0];
+                        }
+                    }
+                    return false;
+                    
+                case 'fillblank':
+                    // For fill in the blanks, check each blank
+                    if (Array.isArray(userAnswers) && Array.isArray(correct)) {
+                        for (let i = 0; i < correct.length; i++) {
+                            const userAnswer = userAnswers[i] || '';
+                            const correctOptions = correct[i].correct;
+                            
+                            if (!correctOptions.includes(userAnswer)) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    }
+                    return false;
+                    
+                case 'matching':
+                    // For matching, check each pair
+                    if (Array.isArray(userAnswers) && Array.isArray(correct)) {
+                        for (let i = 0; i < correct.length; i++) {
+                            if (userAnswers[i] !== correct[i].correct) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    }
+                    return false;
+                    
+                case 'ordering':
+                    // For ordering, check the order
+                    if (Array.isArray(userAnswers) && Array.isArray(correct)) {
+                        return arraysEqual(userAnswers, correct);
+                    }
+                    return false;
+                    
+                case 'classification':
+                    // For classification, check each item's category
+                    if (Array.isArray(userAnswers) && Array.isArray(correct)) {
+                        for (let i = 0; i < correct.length; i++) {
+                            if (userAnswers[i] !== correct[i].category) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    }
+                    return false;
+                    
+                case 'flashcards':
+                    // Flashcards are for learning, always return true
+                    return true;
+                    
+                default:
+                    return false;
+            }
+        }
+
+        function arraysEqual(a, b) {
+            if (a === b) return true;
+            if (a == null || b == null) return false;
+            if (a.length !== b.length) return false;
+            
+            for (let i = 0; i < a.length; i++) {
+                if (a[i] !== b[i]) return false;
+            }
+            return true;
+        }
+
+        function finishLesson() {
+            // Stop the timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Calculate final score
+            const totalPossible = 70; // Sum of all task points
+            const finalScore = playerScore;
+            
+            // Show results
+            document.querySelectorAll('.stage').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            
+            const resultsStage = document.getElementById('stage-results');
+            resultsStage.classList.add('active');
+            
+            document.getElementById('finalScore').textContent = `${finalScore}/${totalPossible}`;
+            
+            // Set feedback message based on score
+            let feedbackMessage = '';
+            if (finalScore >= 60) {
+                feedbackMessage = 'Отличный результат! Вы хорошо усвоили материал.';
+            } else if (finalScore >= 40) {
+                feedbackMessage = 'Хороший результат! Вы усвоили основные понятия.';
+            } else {
+                feedbackMessage = 'Попробуйте пройти урок еще раз для лучшего усвоения материала.';
+            }
+            
+            document.getElementById('feedbackMessage').textContent = feedbackMessage;
+            
+            // Hide navigation
+            document.querySelector('.navigation').style.display = 'none';
+            
+            // Save final progress
+            saveProgress();
+        }
+
+        function resetLesson() {
+            // Reset all progress
+            currentStage = 1;
+            maxCompletedStage = 1;
+            timerValue = 600;
+            taskResults = {};
+            playerScore = 0;
+            tasksCompleted = false;
+            tasksChecked = false;
+            
+            // Clear saved progress
+            localStorage.removeItem(lessonStorageKey);
+            
+            // Reset UI
+            showCurrentStage();
+            updateProgressBar();
+            updateNavigationButtons();
+            
+            // Show navigation
+            document.querySelector('.navigation').style.display = 'flex';
+            
+            // Reset tasks
+            document.querySelectorAll('.task-container').forEach(container => {
+                container.classList.remove('completed', 'incorrect');
+                
+                // Reset options
+                container.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Reset inputs
+                container.querySelectorAll('.blank-input').forEach(input => {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset selects
+                container.querySelectorAll('.matching-select').forEach(select => {
+                    select.selectedIndex = 0;
+                });
+            });
+            
+            // Reinitialize tasks
+            initializeMobileOptimizedTasks();
+            
+            // Restart timer
+            startTimer();
+        }
+
+        // Performance optimization
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+
+        // Initialize the lesson when the page loads
+        window.addEventListener('DOMContentLoaded', initializeLesson);
+    </script>
+</body>
+</html>
